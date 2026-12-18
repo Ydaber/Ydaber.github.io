@@ -8,12 +8,10 @@ const homeProject = document.querySelector('#home-project');
 const homeIndex = document.querySelector('#home-index');
 const homeTotal = document.querySelector('#home-total');
 const projectList = document.querySelector('#home-project-list');
-const stillProjects = projects.filter(project => project.mediaType !== 'video');
 const videoProjects = projects.filter(project => project.mediaType === 'video');
-let activeProject = stillProjects[0];
+let activeProject = projects[0];
 
 document.querySelector('#year').textContent = new Date().getFullYear();
-homeTotal.textContent = String(stillProjects.length).padStart(2, '0');
 
 function selectProject(project, index) {
   activeProject = project;
@@ -33,16 +31,27 @@ function showProject(project) {
   modal.showModal();
 }
 
-stillProjects.forEach((project, index) => {
+function renderProjectList(items) {
+projectList.replaceChildren();
+homeTotal.textContent = String(items.length).padStart(2, '0');
+document.querySelector('#home-empty').hidden = items.length > 0;
+document.querySelector('#home-view').hidden = items.length === 0;
+items.forEach((project, index) => {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = `${String(index + 1).padStart(2, '0')}  ${project.title}`;
+  const number = document.createElement('span'); number.className = 'row-number'; number.textContent = String(index + 1).padStart(2, '0');
+  const name = document.createElement('strong'); name.textContent = project.title;
+  const category = document.createElement('span'); category.className = 'row-category'; category.textContent = project.category;
+  const year = document.createElement('span'); year.className = 'row-year'; year.textContent = project.year;
+  button.append(number, name, category, year);
   button.addEventListener('mouseenter', () => selectProject(project, index));
   button.addEventListener('focus', () => selectProject(project, index));
   button.addEventListener('click', () => { selectProject(project, index); showProject(project); });
   projectList.appendChild(button);
 });
-if (activeProject) selectProject(activeProject, 0);
+if (items.length) selectProject(items[0], 0);
+else { homeProject.textContent = ''; homeIndex.textContent = '00'; }
+}
 document.querySelector('#home-view').addEventListener('click', () => { if (activeProject) showProject(activeProject); });
 
 const videoList = document.querySelector('#video-list');
@@ -57,9 +66,10 @@ videoProjects.forEach(project => {
 
 function navigate() {
   const route = location.hash === '#video' ? 'video' : location.hash === '#about' ? 'about' : 'work';
-  home.hidden = route !== 'work';
-  videoPanel.hidden = route !== 'video';
+  home.hidden = route === 'about';
+  videoPanel.hidden = true;
   about.hidden = route !== 'about';
+  if (route !== 'about') renderProjectList(route === 'video' ? videoProjects : projects);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);
