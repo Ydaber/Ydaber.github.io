@@ -17,6 +17,58 @@ let activeProject = projects[0];
 let visibleProjects = [];
 let activeIndex = 0;
 let carouselTimer;
+let videoStreamController;
+let videoObjectUrls = [];
+const videoStreamCounts = {"10":4,"11":3,"01":4,"02":3,"03":3,"04":3,"05":2,"06":2,"07":4,"08":3,"09":5}; // Populated after the 4K streams are prepared.
+
+function stopVideoStreams() {
+  if (videoStreamController) videoStreamController.abort();
+  videoStreamController = null;
+  videoObjectUrls.forEach(url => URL.revokeObjectURL(url));
+  videoObjectUrls = [];
+}
+
+function prepareHighQualityVideo(video, signal) {
+  const source = video.querySelector('source')?.getAttribute('src') || video.getAttribute('src');
+  const match = source && source.match(/video-web\/(\d{2})\.mp4$/);
+  if (!match) return;
+  const number = match[1];
+  const resumePlayback = !video.paused;
+  if (resumePlayback) video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+  if (location.protocol === 'file:') {
+    video.src = './assets/video-4k/' + number + '.mp4';
+    return;
+  }
+  const mime = 'video/mp4; codecs="avc1.42c033, mp4a.40.2"';
+  if (!window.MediaSource || !MediaSource.isTypeSupported(mime) || !videoStreamCounts[number]) return;
+  const mediaSource = new MediaSource();
+  const objectUrl = URL.createObjectURL(mediaSource);
+  videoObjectUrls.push(objectUrl);
+  video.src = objectUrl;
+  mediaSource.addEventListener('sourceopen', async () => {
+    try {
+      const buffer = mediaSource.addSourceBuffer(mime);
+      for (let i = 0; i < videoStreamCounts[number]; i++) {
+        if (signal.aborted) return;
+        const suffix = 'a' + String.fromCharCode(97 + i);
+        const response = await fetch('./assets/video-stream/' + number + '/part-' + suffix, { signal });
+        if (!response.ok) throw new Error('Video segment unavailable');
+        const bytes = await response.arrayBuffer();
+        await new Promise((resolve, reject) => {
+          buffer.addEventListener('updateend', resolve, { once: true });
+          buffer.addEventListener('error', reject, { once: true });
+          buffer.appendBuffer(bytes);
+        });
+      }
+      if (!signal.aborted && mediaSource.readyState === 'open') mediaSource.endOfStream();
+    } catch (error) {
+      if (signal.aborted) return;
+      console.error('Unable to load 4K video:', error);
+      video.src = source;
+    }
+  }, { once: true });
+}
+
 let selectedCategory = 'all';
 let archiveCategory = 'all';
 let archiveMode = 'grid';
@@ -54,6 +106,12 @@ function showProject(project) {
   const gallery = project.gallery ? `<section class="gallery" aria-label="${project.title} image gallery">${project.gallery.map((image, i) => `<img src="${image}" loading="lazy" alt="${project.alt} — image ${i + 1}">`).join('')}</section>` : '';
   const moreVideos = project.videos ? `<section class="project-videos" aria-label="${project.title} films">${project.videos.map(video => `<video controls playsinline preload="metadata" poster="${video.poster}" src="${video.src}"></video>`).join('')}</section>` : '';
   modalContent.innerHTML = `<div class="modal-media">${asset}</div><section class="modal-detail"><span>[ ${project.id} ]</span><div><h2>${project.title}</h2><p>${project.description}</p><div class="modal-meta"><span>CLIENT — ${project.client}</span><span>YEAR — ${project.year}</span><span>${project.material}</span></div></div></section>${gallery}${moreVideos}`;
+  stopVideoStreams();
+  videoStreamController = new AbortController();
+  modalContent.querySelectorAll('video').forEach((video, index) => {
+    if (index === 0) prepareHighQualityVideo(video, videoStreamController.signal);
+    else video.addEventListener('play', () => prepareHighQualityVideo(video, videoStreamController.signal), { once: true });
+  });
   modal.showModal();
   restartCarousel();
 }
@@ -182,7 +240,7 @@ document.querySelectorAll('#project-filters button').forEach(button => button.ad
 }));
 navigate();
 document.querySelector('.close').addEventListener('click', () => modal.close());
-modal.addEventListener('close', () => { modalContent.innerHTML = ''; restartCarousel(); });
+modal.addEventListener('close', () => { stopVideoStreams(); modalContent.innerHTML = ''; restartCarousel(); });
 modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 mobileViewport.addEventListener('change', restartCarousel);
 reducedMotion.addEventListener('change', restartCarousel);
