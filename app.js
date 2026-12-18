@@ -3,6 +3,9 @@ const modalContent = document.querySelector('#modal-content');
 const home = document.querySelector('.intro');
 const about = document.querySelector('#about');
 const videoPanel = document.querySelector('#video');
+const archive = document.querySelector('#all-work');
+const archiveContent = document.querySelector('#archive-content');
+const archiveFilters = document.querySelector('#archive-filters');
 const homeHeroMedia = document.querySelector('#home-hero-media');
 const homeProject = document.querySelector('#home-project');
 const homeIndex = document.querySelector('#home-index');
@@ -14,10 +17,15 @@ let visibleProjects = [];
 let activeIndex = 0;
 let carouselTimer;
 let selectedCategory = 'all';
+let archiveCategory = 'all';
+let archiveMode = 'grid';
+let archiveSort = 'year';
+let archiveDirection = -1;
 const mobileViewport = window.matchMedia('(max-width: 650px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelector('#archive-year').textContent = new Date().getFullYear();
 
 function selectProject(project, index) {
   activeProject = project;
@@ -83,12 +91,75 @@ videoProjects.forEach(project => {
   videoList.appendChild(button);
 });
 
+function archiveItems(category) {
+  if (category === 'video') return projects.filter(project => project.mediaType === 'video');
+  if (category === 'all') return projects;
+  return projects.filter(project => (project.projectCategory || 'other') === category);
+}
+
+function renderArchive() {
+  archiveFilters.replaceChildren();
+  [['all', 'ALL'], ['3c', '3C'], ['other', 'OTHER'], ['video', 'VIDEO']].forEach(([category, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = `${label} [${String(archiveItems(category).length).padStart(2, '0')}]`;
+    button.classList.toggle('active', category === archiveCategory);
+    button.setAttribute('aria-pressed', String(category === archiveCategory));
+    button.addEventListener('click', () => { archiveCategory = category; renderArchive(); });
+    archiveFilters.appendChild(button);
+  });
+  const items = [...archiveItems(archiveCategory)];
+  if (archiveMode === 'list') items.sort((a, b) => String(a[archiveSort] || '').localeCompare(String(b[archiveSort] || '')) * archiveDirection);
+  archiveContent.className = archiveMode === 'grid' ? 'archive-grid' : 'archive-list';
+  archiveContent.replaceChildren();
+  document.querySelector('#archive-empty').hidden = items.length > 0;
+  if (archiveMode === 'list' && items.length) {
+    const heading = document.createElement('div'); heading.className = 'archive-list-head';
+    [['title', 'TITLE'], ['client', 'CLIENT'], ['category', 'TYPE'], ['year', 'YEAR']].forEach(([field, label]) => {
+      const button = document.createElement('button'); button.type = 'button';
+      button.textContent = `${label} ${archiveSort === field ? (archiveDirection === 1 ? '↑' : '↓') : '↕'}`;
+      button.addEventListener('click', () => { archiveDirection = archiveSort === field ? -archiveDirection : 1; archiveSort = field; renderArchive(); });
+      heading.appendChild(button);
+    });
+    archiveContent.appendChild(heading);
+  }
+  items.forEach(project => {
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = archiveMode === 'grid' ? 'archive-card' : 'archive-row';
+    button.setAttribute('aria-label', `View ${project.title}`);
+    if (archiveMode === 'grid') {
+      const image = document.createElement('img'); image.src = project.cover; image.alt = project.alt; image.loading = 'lazy';
+      const number = document.createElement('span'); number.className = 'archive-number'; number.textContent = `[${project.id}]`;
+      const kind = document.createElement('span'); kind.className = 'archive-kind'; kind.textContent = project.mediaType === 'video' ? 'VIDEO' : 'PHOTOGRAPHY';
+      const title = document.createElement('span'); title.className = 'archive-title'; title.textContent = project.title;
+      button.append(image, number, kind, title);
+    } else {
+      const number = document.createElement('span'); number.className = 'archive-row-number'; number.textContent = `[${project.id}]`;
+      const title = document.createElement('strong'); title.textContent = project.title;
+      const client = document.createElement('span'); client.textContent = project.client;
+      const category = document.createElement('span'); category.textContent = project.category;
+      const year = document.createElement('span'); year.textContent = project.year;
+      button.append(number, title, client, category, year);
+    }
+    button.addEventListener('click', () => showProject(project));
+    archiveContent.appendChild(button);
+  });
+}
+
+document.querySelectorAll('.archive-modes button').forEach(button => button.addEventListener('click', () => {
+  archiveMode = button.dataset.mode;
+  document.querySelectorAll('.archive-modes button').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); });
+  renderArchive();
+}));
+
 function navigate() {
-  const route = location.hash === '#video' ? 'video' : location.hash === '#about' ? 'about' : 'work';
-  home.hidden = route === 'about';
+  const route = location.hash === '#video' ? 'video' : location.hash === '#about' ? 'about' : location.hash === '#all-work' ? 'archive' : 'work';
+  home.hidden = route === 'about' || route === 'archive';
   videoPanel.hidden = true;
   about.hidden = route !== 'about';
-  if (route !== 'about') {
+  archive.hidden = route !== 'archive';
+  if (route === 'archive') { renderArchive(); restartCarousel(); }
+  else if (route !== 'about') {
     const source = route === 'video' ? videoProjects : projects;
     const filtered = selectedCategory === 'all' ? source : source.filter(project => (project.projectCategory || 'other') === selectedCategory);
     document.querySelector('#home-empty').textContent = route === 'video' && !videoProjects.length ? 'VIDEO WORK COMING SOON' : 'NO PROJECTS IN THIS CATEGORY YET';
