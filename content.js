@@ -1,92 +1,94 @@
 /*
   J·C·R 内容库
-  新增作品：复制一个对象，改掉文字和媒体地址即可。
-  type 可选：object（物件）、space（空间）、film（影像）。
-  mediaType 为 video 时，media 填 .mp4 / WebM 的可公开访问链接或相对路径。
+  每个项目可使用 image（单图）、video（影片）或 gallery（图集）。
+  新增项目时，复制下方对象并替换文字与媒体路径即可。
 */
-export const projects = [
+const projects = [
   {
     id: "01",
-    title: "Morrow Lamp",
-    category: "Lighting object",
+    title: "MelGeek / Valentine's Campaign",
+    category: "Product photography / 2026",
     type: "object",
     year: "2026",
-    client: "Self initiated",
-    material: "Aluminium / Glass",
-    mediaType: "image",
-    cover: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=1800&q=88",
-    media: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=2200&q=92",
-    alt: "Morrow Lamp 台灯",
-    description: "一盏为傍晚设计的灯。旋转灯罩，让光从工作状态慢慢过渡到休息状态；轻盈的铝材结构，使它像是悬停在桌面上。"
+    client: "MelGeek",
+    material: "Keyboard / Set design",
+    mediaType: "gallery",
+    cover: "./assets/projects/melgeek2026情人节海报/eva-02-01.jpg",
+    media: "./assets/projects/melgeek2026情人节海报/eva-02-01.jpg",
+    gallery: [
+      "./assets/projects/melgeek2026情人节海报/eva-02-01.jpg",
+      "./assets/projects/melgeek2026情人节海报/eva-02-02.jpg",
+      "./assets/projects/melgeek2026情人节海报/eva-02-03.jpg",
+      "./assets/projects/melgeek2026情人节海报/eva-02-04.jpg"
+    ],
+    alt: "EVA-02 keyboard product photography",
+    description: "A red-toned product photography series pairing the EVA-02 keyboard with apples, tools and high-contrast light."
   },
   {
     id: "02",
-    title: "No. 12 Chair",
-    category: "Furniture / 2025",
+    title: "Aulumu / Samsung Case",
+    category: "Product photography",
     type: "object",
-    year: "2025",
-    client: "Forma",
-    material: "Ash / Linen",
-    mediaType: "image",
-    cover: "https://images.unsplash.com/photo-1551298370-9d3d53740c72?auto=format&fit=crop&w=1800&q=88",
-    media: "https://images.unsplash.com/photo-1551298370-9d3d53740c72?auto=format&fit=crop&w=2200&q=92",
-    alt: "No. 12 Chair 木椅",
-    description: "No. 12 从一个看似简单的坐姿问题开始。椅背被削减到恰好承托身体的位置，让木头的纹理、织物的温度和人的停留自然相遇。"
+    year: "—",
+    client: "Aulumu",
+    material: "Phone case / Photography",
+    mediaType: "gallery",
+    cover: "./assets/projects/奥鲁姆三星手机壳/DSC09282.jpg",
+    media: "./assets/projects/奥鲁姆三星手机壳/DSC09282.jpg",
+    gallery: [
+      "./assets/projects/奥鲁姆三星手机壳/DSC09282.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09316.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09466.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09494.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09527.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09541.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09612.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09652.jpg",
+      "./assets/projects/奥鲁姆三星手机壳/DSC09669.jpg"
+    ],
+    alt: "Aulumu Samsung phone case product photography",
+    description: "A product photography series exploring the form, texture and everyday presence of an Aulumu Samsung phone case."
   },
   {
     id: "03",
-    title: "Still / Moving",
-    category: "Object film / 2026",
-    type: "film",
+    title: "MelGeek O2 / Work",
+    category: "Product campaign / 2026",
+    type: "object",
     year: "2026",
-    client: "J·C·R Editions",
-    material: "Motion / Sound",
-    mediaType: "video",
-    cover: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=88",
-    media: "https://cdn.coverr.co/videos/coverr-a-woman-holding-a-smartphone-1575/1080p.mp4",
-    alt: "Still Moving 产品短片",
-    description: "一支关于手、材料和重复动作的短片。镜头不解释产品，而是留住它被使用时最细微的节奏。"
+    client: "MelGeek",
+    material: "Keyboard / Photography",
+    mediaType: "gallery",
+    cover: "./assets/projects/melgeek O2 2026办公键盘/画板 1.jpg",
+    media: "./assets/projects/melgeek O2 2026办公键盘/画板 1.jpg",
+    gallery: [
+      "./assets/projects/melgeek O2 2026办公键盘/画板 1.jpg",
+      "./assets/projects/melgeek O2 2026办公键盘/社媒模版_画板 2 副本.jpg",
+      "./assets/projects/melgeek O2 2026办公键盘/社媒模版_画板 2 副本 2.jpg",
+      "./assets/projects/melgeek O2 2026办公键盘/社媒模版_画板 2 副本 3.jpg",
+      "./assets/projects/melgeek O2 2026办公键盘/社媒模版_画板 2 副本 4.jpg",
+      "./assets/projects/melgeek O2 2026办公键盘/社媒模版_画板 2 副本 5.jpg"
+    ],
+    alt: "MelGeek O2 keyboard campaign",
+    description: "A visual campaign for the MelGeek O2 keyboard, created for work and everyday use."
   },
   {
     id: "04",
-    title: "Ritual Vessels",
-    category: "Tableware / 2024",
+    title: "MelGeek / In Store",
+    category: "Commercial photography",
     type: "object",
-    year: "2024",
-    client: "Between Things",
-    material: "Stoneware / Glaze",
-    mediaType: "image",
-    cover: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1800&q=88",
-    media: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=2200&q=92",
-    alt: "Ritual Vessels 陶器系列",
-    description: "为日常饮食设计的一组容器。每一件器物都保留了手工成型时的轻微偏差，让餐桌上的动作变得更缓慢、更被看见。"
-  },
-  {
-    id: "05",
-    title: "Soft Counter",
-    category: "Retail space / 2025",
-    type: "space",
-    year: "2025",
-    client: "Common Ground",
-    material: "Steel / Fabric / Cork",
-    mediaType: "image",
-    cover: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=88",
-    media: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=2200&q=92",
-    alt: "Soft Counter 零售空间",
-    description: "一个以触感为线索的小型零售空间。金属框架组织出清晰的秩序，软木与织物则把停留的体验留给身体。"
-  },
-  {
-    id: "06",
-    title: "Field Notes",
-    category: "Portable audio / 2024",
-    type: "object",
-    year: "2024",
-    client: "Serein Audio",
-    material: "Recycled ABS / Felt",
-    mediaType: "image",
-    cover: "https://images.unsplash.com/photo-1518441315766-51595c5ae8e1?auto=format&fit=crop&w=1600&q=86",
-    media: "https://images.unsplash.com/photo-1518441315766-51595c5ae8e1?auto=format&fit=crop&w=2200&q=92",
-    alt: "Field Notes 便携音响",
-    description: "一台可以带到任何地方的声音记录器。它的轮廓克制，按键与提带却为移动中的使用给出明确的触觉提示。"
+    year: "—",
+    client: "MelGeek",
+    material: "Retail / Advertising",
+    mediaType: "gallery",
+    cover: "./assets/projects/melgeek门店线下广告/线下门店商业广告0356.jpg",
+    media: "./assets/projects/melgeek门店线下广告/线下门店商业广告0356.jpg",
+    gallery: [
+      "./assets/projects/melgeek门店线下广告/线下门店商业广告0356.jpg",
+      "./assets/projects/melgeek门店线下广告/线下门店商业广告0403.jpg",
+      "./assets/projects/melgeek门店线下广告/线下门店商业广告0647.jpg",
+      "./assets/projects/melgeek门店线下广告/线下门店商业广告0937.jpg"
+    ],
+    alt: "MelGeek retail advertising photography",
+    description: "A series of commercial images created for MelGeek's in-store advertising."
   }
 ];
