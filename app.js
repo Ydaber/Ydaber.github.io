@@ -119,6 +119,7 @@ function showProject(project, displayNumber = projects.indexOf(project) + 1) {
 }
 
 function renderProjectList(items) {
+items = items.slice(0, 5);
 visibleProjects = items;
 projectList.replaceChildren();
 homeTotal.textContent = String(items.length).padStart(2, '0');
