@@ -237,7 +237,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/01.jpg",
+    "cover": "./assets/video-covers/01.jpg",
     "media": "./assets/video-web/01.mp4",
     "alt": "MelGeek / REAL81 Waterproof Test product film",
     "description": "A product film by J·C·R."
@@ -252,7 +252,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/02.jpg",
+    "cover": "./assets/video-covers/02.jpg",
     "media": "./assets/video-web/02.mp4",
     "alt": "MelGeek / Made68 V2 TVC product film",
     "description": "A product film by J·C·R."
@@ -267,7 +267,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/03.jpg",
+    "cover": "./assets/video-covers/03.jpg",
     "media": "./assets/video-web/03.mp4",
     "alt": "MelGeek / Made68 V2 product film",
     "description": "A product film by J·C·R."
@@ -282,18 +282,18 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/04.jpg",
+    "cover": "./assets/video-covers/04.jpg",
     "media": "./assets/video-web/04.mp4",
     "alt": "MelGeek / VIVA63 TVC product film",
     "description": "A product film by J·C·R.",
     "videos": [
       {
         "src": "./assets/video-web/05.mp4",
-        "poster": "./assets/video-web/05.jpg"
+        "poster": "./assets/video-covers/05.jpg"
       },
       {
         "src": "./assets/video-web/06.mp4",
-        "poster": "./assets/video-web/06.jpg"
+        "poster": "./assets/video-covers/06.jpg"
       }
     ]
   },
@@ -307,7 +307,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/07.jpg",
+    "cover": "./assets/video-covers/07.jpg",
     "media": "./assets/video-web/07.mp4",
     "alt": "MelGeek / VIVA63 product film",
     "description": "A product film by J·C·R."
@@ -322,7 +322,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/08.jpg",
+    "cover": "./assets/video-covers/08.jpg",
     "media": "./assets/video-web/08.mp4",
     "alt": "MelGeek / Singularity product film",
     "description": "A product film by J·C·R."
@@ -337,7 +337,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/09.jpg",
+    "cover": "./assets/video-covers/09.jpg",
     "media": "./assets/video-web/09.mp4",
     "alt": "MelGeek / Singularity Craft product film",
     "description": "A product film by J·C·R."
@@ -352,7 +352,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/10.jpg",
+    "cover": "./assets/video-covers/10.jpg",
     "media": "./assets/video-web/10.mp4",
     "alt": "MelGeek / Singularity Features product film",
     "description": "A product film by J·C·R."
@@ -367,7 +367,7 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Film",
     "mediaType": "video",
-    "cover": "./assets/video-web/11.jpg",
+    "cover": "./assets/video-covers/11.jpg",
     "media": "./assets/video-web/11.mp4",
     "alt": "MelGeek / Singularity Concept product film",
     "description": "A product film by J·C·R."

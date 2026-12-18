@@ -86,6 +86,8 @@ function selectProject(project, index) {
   const img = document.createElement('img');
   img.src = project.cover;
   img.alt = project.alt;
+  homeHeroMedia.classList.toggle('video-cover', project.mediaType === 'video');
+  homeHeroMedia.style.setProperty('--hero-image', `url("${img.src.replaceAll('\"', '%22')}")`);
   homeHeroMedia.replaceChildren(img);
   homeProject.textContent = project.title;
   homeIndex.textContent = String(index + 1).padStart(2, '0');
@@ -101,11 +103,11 @@ function restartCarousel() {
   }, 5000);
 }
 
-function showProject(project) {
+function showProject(project, displayNumber = projects.indexOf(project) + 1) {
   const asset = project.mediaType === 'video' ? `<video controls playsinline preload="metadata" poster="${project.cover}"><source src="${project.media}"></video>` : `<img src="${project.media || project.cover}" alt="${project.alt}">`;
   const gallery = project.gallery ? `<section class="gallery" aria-label="${project.title} image gallery">${project.gallery.map((image, i) => `<img src="${image}" loading="lazy" alt="${project.alt} — image ${i + 1}">`).join('')}</section>` : '';
   const moreVideos = project.videos ? `<section class="project-videos" aria-label="${project.title} films">${project.videos.map(video => `<video controls playsinline preload="metadata" poster="${video.poster}" src="${video.src}"></video>`).join('')}</section>` : '';
-  modalContent.innerHTML = `<div class="modal-media">${asset}</div><section class="modal-detail"><span>[ ${project.id} ]</span><div><h2>${project.title}</h2><p>${project.description}</p><div class="modal-meta"><span>CLIENT — ${project.client}</span><span>YEAR — ${project.year}</span><span>${project.material}</span></div></div></section>${gallery}${moreVideos}`;
+  modalContent.innerHTML = `<div class="modal-media">${asset}</div><section class="modal-detail"><span>[ ${String(displayNumber).padStart(2, '0')} ]</span><div><h2>${project.title}</h2><p>${project.description}</p><div class="modal-meta"><span>CLIENT — ${project.client}</span><span>YEAR — ${project.year}</span><span>${project.material}</span></div></div></section>${gallery}${moreVideos}`;
   stopVideoStreams();
   videoStreamController = new AbortController();
   modalContent.querySelectorAll('video').forEach((video, index) => {
@@ -132,14 +134,14 @@ items.forEach((project, index) => {
   button.append(number, name, category, year);
   button.addEventListener('mouseenter', () => { if (!mobileViewport.matches) selectProject(project, index); });
   button.addEventListener('focus', () => { if (!mobileViewport.matches) selectProject(project, index); });
-  button.addEventListener('click', () => { selectProject(project, index); showProject(project); });
+  button.addEventListener('click', () => { selectProject(project, index); showProject(project, index + 1); });
   projectList.appendChild(button);
 });
 if (items.length) selectProject(items[0], 0);
 else { homeProject.textContent = ''; homeIndex.textContent = '00'; }
 restartCarousel();
 }
-document.querySelector('#home-view').addEventListener('click', () => { if (activeProject) showProject(activeProject); });
+document.querySelector('#home-view').addEventListener('click', () => { if (activeProject) showProject(activeProject, activeIndex + 1); });
 
 const videoList = document.querySelector('#video-list');
 document.querySelector('#video-empty').hidden = videoProjects.length > 0;
@@ -183,25 +185,26 @@ function renderArchive() {
     });
     archiveContent.appendChild(heading);
   }
-  items.forEach(project => {
+  items.forEach((project, index) => {
     const button = document.createElement('button'); button.type = 'button';
     button.className = archiveMode === 'grid' ? 'archive-card' : 'archive-row';
+    if (project.mediaType === 'video') button.classList.add('video-card');
     button.setAttribute('aria-label', `View ${project.title}`);
     if (archiveMode === 'grid') {
       const image = document.createElement('img'); image.src = project.cover; image.alt = project.alt; image.loading = 'lazy';
-      const number = document.createElement('span'); number.className = 'archive-number'; number.textContent = `[${project.id}]`;
+      const number = document.createElement('span'); number.className = 'archive-number'; number.textContent = `[${String(index + 1).padStart(2, '0')}]`;
       const kind = document.createElement('span'); kind.className = 'archive-kind'; kind.textContent = project.mediaType === 'video' ? 'VIDEO' : 'PHOTOGRAPHY';
       const title = document.createElement('span'); title.className = 'archive-title'; title.textContent = project.title;
       button.append(image, number, kind, title);
     } else {
-      const number = document.createElement('span'); number.className = 'archive-row-number'; number.textContent = `[${project.id}]`;
+      const number = document.createElement('span'); number.className = 'archive-row-number'; number.textContent = `[${String(index + 1).padStart(2, '0')}]`;
       const title = document.createElement('strong'); title.textContent = project.title;
       const client = document.createElement('span'); client.textContent = project.client;
       const category = document.createElement('span'); category.textContent = project.category;
       const year = document.createElement('span'); year.textContent = project.year;
       button.append(number, title, client, category, year);
     }
-    button.addEventListener('click', () => showProject(project));
+    button.addEventListener('click', () => showProject(project, index + 1));
     archiveContent.appendChild(button);
   });
 }

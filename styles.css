@@ -107,3 +107,10 @@ body { overflow:hidden; }
 .gallery img { height: auto; min-height: 0; aspect-ratio: auto; object-fit: contain; }
 .project-videos { display: grid; gap: 2px; background: #111; }
 .project-videos video { display: block; width: 100%; max-height: 100vh; background: #111; object-fit: contain; }
+
+/* Keep video artwork whole over a softly extended background. */
+.home-hero-media.video-cover { background:#1b1b1b; }
+.home-hero-media.video-cover::before { content:""; position:absolute; inset:-35px; background-image:var(--hero-image); background-size:cover; background-position:center; filter:blur(28px) brightness(.45); }
+.home-hero-media.video-cover img { object-fit:contain; object-position:center; }
+.archive-card.video-card { background:#181818; }
+.archive-card.video-card img { object-fit:contain; }
