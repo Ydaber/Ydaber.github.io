@@ -13,6 +13,7 @@ let activeProject = projects[0];
 let visibleProjects = [];
 let activeIndex = 0;
 let carouselTimer;
+let selectedCategory = 'all';
 const mobileViewport = window.matchMedia('(max-width: 650px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -87,11 +88,25 @@ function navigate() {
   home.hidden = route === 'about';
   videoPanel.hidden = true;
   about.hidden = route !== 'about';
-  if (route !== 'about') renderProjectList(route === 'video' ? videoProjects : projects);
+  if (route !== 'about') {
+    const source = route === 'video' ? videoProjects : projects;
+    const filtered = selectedCategory === 'all' ? source : source.filter(project => (project.projectCategory || 'other') === selectedCategory);
+    document.querySelector('#home-empty').textContent = route === 'video' && !videoProjects.length ? 'VIDEO WORK COMING SOON' : 'NO PROJECTS IN THIS CATEGORY YET';
+    renderProjectList(filtered);
+  }
   else restartCarousel();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);
+document.querySelectorAll('#project-filters button').forEach(button => button.addEventListener('click', () => {
+  selectedCategory = button.dataset.category;
+  document.querySelectorAll('#project-filters button').forEach(item => {
+    const active = item === button;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+  navigate();
+}));
 navigate();
 document.querySelector('.close').addEventListener('click', () => modal.close());
 modal.addEventListener('close', () => { modalContent.innerHTML = ''; restartCarousel(); });
