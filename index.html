@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="J·C·R 深圳广告传媒工作室，专注产品视频与产品拍摄。" />
     <title>J·C·R — Advertising & Visual Studio</title>
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=9" />
   </head>
   <body>
     <header class="header">
       <a class="brand" href="#top" aria-label="J C R 首页">J·C·R</a>
-      <nav aria-label="主导航"><a href="#work">WORK</a><a href="#video">VIDEO</a><a href="#about">ABOUT</a></nav>
+      <nav aria-label="主导航"><a href="#all-work">WORK</a><a href="#video">VIDEO</a><a href="#about">ABOUT</a></nav>
       <a class="contact" href="mailto:studio@jcr.design">CONTACT (STUDIO@JCR.DESIGN)</a>
     </header>
     <main id="top">
@@ -20,8 +20,12 @@
         <p class="home-intro">J·C·R — SHENZHEN ADVERTISING &amp; VISUAL STUDIO<br />PRODUCT FILM / PRODUCT PHOTOGRAPHY / VISUAL CONTENT</p>
         <div class="home-project" id="home-project" aria-hidden="true"></div>
         <div class="home-counter"><span id="home-index">01</span> / <span id="home-total">04</span></div>
-        <div class="home-project-browser"><nav class="project-filters" id="project-filters" aria-label="Project categories"><button type="button" data-category="all" class="active" aria-pressed="true">ALL</button><button type="button" data-category="3c" aria-pressed="false">3C</button><button type="button" data-category="other" aria-pressed="false">OTHER</button></nav><nav class="home-project-list" id="home-project-list" aria-label="Selected projects"></nav><p class="home-empty" id="home-empty" hidden>NO PROJECTS IN THIS CATEGORY YET</p></div>
+        <div class="home-project-browser"><nav class="project-filters" id="project-filters" aria-label="Project categories"><button type="button" data-category="all" class="active" aria-pressed="true">ALL</button><button type="button" data-category="3c" aria-pressed="false">3C</button><button type="button" data-category="other" aria-pressed="false">OTHER</button></nav><nav class="home-project-list" id="home-project-list" aria-label="Selected projects"></nav><p class="home-empty" id="home-empty" hidden>NO PROJECTS IN THIS CATEGORY YET</p><a class="view-all-link" href="#all-work">VIEW ALL WORK <span>→</span></a></div>
         <button class="home-view" id="home-view" type="button">VIEW PROJECT ↗</button>
+      </section>
+      <section class="archive" id="all-work" hidden aria-label="All work">
+        <div class="archive-toolbar"><nav class="archive-filters" id="archive-filters" aria-label="Work categories"></nav><div class="archive-modes" aria-label="View mode"><button type="button" data-mode="grid" class="active" aria-pressed="true">GRID</button><span>|</span><button type="button" data-mode="list" aria-pressed="false">LIST</button></div></div>
+        <div id="archive-content"></div><p class="archive-empty" id="archive-empty" hidden>NO PROJECTS IN THIS CATEGORY YET</p><div class="archive-footer"><span>© <span id="archive-year"></span> J·C·R</span><span>SHENZHEN / CHINA</span><a href="#top">BACK TO HOME ↑</a></div>
       </section>
       <section class="video-panel" id="video" hidden><p>J·C·R / VIDEO</p><h2>Moving<br />images.</h2><p id="video-empty">VIDEO WORK COMING SOON</p><div id="video-list"></div><a href="#work">← BACK TO WORK</a></section>
       <section class="about" id="about" hidden><p>J·C·R IS A SHENZHEN-BASED ADVERTISING &amp; VISUAL STUDIO. WE SPECIALISE IN PRODUCT FILM AND PRODUCT PHOTOGRAPHY, CREATING IMAGES THAT CONNECT BRANDS WITH THE THINGS THEY MAKE.</p><a href="mailto:studio@jcr.design">LET'S TALK →</a></section>
@@ -29,6 +33,6 @@
     <footer hidden><span>© <span id="year"></span> J·C·R</span></footer>
     <dialog id="project-modal" class="project-modal"><button class="close" type="button" aria-label="关闭">CLOSE ×</button><div id="modal-content"></div></dialog>
     <script src="./content.js?v=8"></script>
-    <script src="./app.js?v=5"></script>
+    <script src="./app.js?v=9"></script>
   </body>
 </html>
