@@ -19,7 +19,7 @@ let activeIndex = 0;
 let carouselTimer;
 let videoStreamController;
 let videoObjectUrls = [];
-const videoStreamCounts = {"10":4,"11":3,"01":4,"02":3,"03":3,"04":3,"05":2,"06":2,"07":4,"08":3,"09":5}; // Populated after the 4K streams are prepared.
+const videoStreamCounts = {"10":6,"11":3,"01":5,"02":4,"03":4,"04":4,"05":3,"06":3,"07":5,"08":4,"09":9}; // Populated after the 4K streams are prepared.
 
 function stopVideoStreams() {
   if (videoStreamController) videoStreamController.abort();
@@ -36,10 +36,10 @@ function prepareHighQualityVideo(video, signal) {
   const resumePlayback = !video.paused;
   if (resumePlayback) video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
   if (location.protocol === 'file:') {
-    video.src = './assets/video-4k/' + number + '.mp4';
+    video.src = './assets/video-enhanced/' + number + '.mp4';
     return;
   }
-  const mime = 'video/mp4; codecs="avc1.42c033, mp4a.40.2"';
+  const mime = 'video/mp4; codecs="avc1.640033, mp4a.40.2"';
   if (!window.MediaSource || !MediaSource.isTypeSupported(mime) || !videoStreamCounts[number]) return;
   const mediaSource = new MediaSource();
   const objectUrl = URL.createObjectURL(mediaSource);
@@ -51,7 +51,7 @@ function prepareHighQualityVideo(video, signal) {
       for (let i = 0; i < videoStreamCounts[number]; i++) {
         if (signal.aborted) return;
         const suffix = 'a' + String.fromCharCode(97 + i);
-        const response = await fetch('./assets/video-stream/' + number + '/part-' + suffix, { signal });
+        const response = await fetch('./assets/video-stream-hq/' + number + '/part-' + suffix, { signal });
         if (!response.ok) throw new Error('Video segment unavailable');
         const bytes = await response.arrayBuffer();
         await new Promise((resolve, reject) => {
