@@ -32,22 +32,22 @@ const projects = [
     projectCategory: "3c",
     category: "Product photography",
     type: "object",
-    year: "—",
+    year: "2026",
     client: "Aulumu",
     material: "Phone case / Photography",
     mediaType: "gallery",
-    cover: "./assets/projects/奥鲁姆三星手机壳/DSC09282.jpg",
-    media: "./assets/projects/奥鲁姆三星手机壳/DSC09282.jpg",
+    cover: "./assets/projects/奥鲁姆 三星手机壳2026/DSC09282.jpg",
+    media: "./assets/projects/奥鲁姆 三星手机壳2026/DSC09282.jpg",
     gallery: [
-      "./assets/projects/奥鲁姆三星手机壳/DSC09282.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09316.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09466.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09494.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09527.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09541.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09612.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09652.jpg",
-      "./assets/projects/奥鲁姆三星手机壳/DSC09669.jpg"
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09282.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09316.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09466.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09494.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09527.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09541.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09612.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09652.jpg",
+      "./assets/projects/奥鲁姆 三星手机壳2026/DSC09669.jpg"
     ],
     alt: "Aulumu Samsung phone case product photography",
     description: "A product photography series exploring the form, texture and everyday presence of an Aulumu Samsung phone case."
@@ -81,19 +81,43 @@ const projects = [
     projectCategory: "3c",
     category: "Commercial photography",
     type: "object",
-    year: "—",
+    year: "2026",
     client: "MelGeek",
     material: "Retail / Advertising",
     mediaType: "gallery",
-    cover: "./assets/projects/melgeek门店线下广告/线下门店商业广告0356.jpg",
-    media: "./assets/projects/melgeek门店线下广告/线下门店商业广告0356.jpg",
+    cover: "./assets/projects/melgeek门店线下广告2026/线下门店商业广告0356.jpg",
+    media: "./assets/projects/melgeek门店线下广告2026/线下门店商业广告0356.jpg",
     gallery: [
-      "./assets/projects/melgeek门店线下广告/线下门店商业广告0356.jpg",
-      "./assets/projects/melgeek门店线下广告/线下门店商业广告0403.jpg",
-      "./assets/projects/melgeek门店线下广告/线下门店商业广告0647.jpg",
-      "./assets/projects/melgeek门店线下广告/线下门店商业广告0937.jpg"
+      "./assets/projects/melgeek门店线下广告2026/线下门店商业广告0356.jpg",
+      "./assets/projects/melgeek门店线下广告2026/线下门店商业广告0403.jpg",
+      "./assets/projects/melgeek门店线下广告2026/线下门店商业广告0647.jpg",
+      "./assets/projects/melgeek门店线下广告2026/线下门店商业广告0937.jpg"
     ],
     alt: "MelGeek retail advertising photography",
     description: "A series of commercial images created for MelGeek's in-store advertising."
+  },
+  {
+    id: "05", title: "TTC / Snowflake Switch", projectCategory: "3c", category: "Product photography", type: "object", year: "2025", client: "TTC", material: "Keyboard switch / Photography", mediaType: "gallery",
+    cover: "./assets/projects/TTC 雪花轴体 2025/_D5A9729.jpg", media: "./assets/projects/TTC 雪花轴体 2025/_D5A9729.jpg",
+    gallery: ["./assets/projects/TTC 雪花轴体 2025/_D5A9729.jpg", "./assets/projects/TTC 雪花轴体 2025/_D5A9731.jpg", "./assets/projects/TTC 雪花轴体 2025/_D5A9741.jpg", "./assets/projects/TTC 雪花轴体 2025/_D5A9744.jpg", "./assets/projects/TTC 雪花轴体 2025/_D5A9747.jpg", "./assets/projects/TTC 雪花轴体 2025/_D5A9749.jpg", "./assets/projects/TTC 雪花轴体 2025/_D5A9876.jpg"],
+    alt: "TTC Snowflake keyboard switch photography", description: "Product imagery for TTC's Snowflake keyboard switches."
+  },
+  {
+    id: "06", title: "MelGeek / Made68P+", projectCategory: "3c", category: "Product photography", type: "object", year: "2025", client: "MelGeek", material: "Keyboard / Photography", mediaType: "gallery",
+    cover: "./assets/projects/melgeek Made68P+ 2025/Made684776.jpg", media: "./assets/projects/melgeek Made68P+ 2025/Made684776.jpg",
+    gallery: ["./assets/projects/melgeek Made68P+ 2025/Made684776.jpg", "./assets/projects/melgeek Made68P+ 2025/Made684788.jpg", "./assets/projects/melgeek Made68P+ 2025/Made684800.jpg", "./assets/projects/melgeek Made68P+ 2025/Made684822.jpg", "./assets/projects/melgeek Made68P+ 2025/Made684837.jpg"],
+    alt: "MelGeek Made68P+ keyboard photography", description: "A product photography series for the MelGeek Made68P+ keyboard."
+  },
+  {
+    id: "07", title: "MelGeek / Made68U+", projectCategory: "3c", category: "Product campaign", type: "object", year: "2025", client: "MelGeek", material: "Keyboard / Visual content", mediaType: "gallery",
+    cover: "./assets/projects/melgeek Made68U+ 2025/画板 1.jpg", media: "./assets/projects/melgeek Made68U+ 2025/画板 1.jpg",
+    gallery: ["./assets/projects/melgeek Made68U+ 2025/画板 1.jpg", "./assets/projects/melgeek Made68U+ 2025/画板 2.jpg", "./assets/projects/melgeek Made68U+ 2025/画板 3.jpg", "./assets/projects/melgeek Made68U+ 2025/画板 4.jpg", "./assets/projects/melgeek Made68U+ 2025/画板 5.jpg", "./assets/projects/melgeek Made68U+ 2025/画板 6.jpg"],
+    alt: "MelGeek Made68U+ keyboard campaign", description: "A visual campaign for the MelGeek Made68U+ keyboard."
+  },
+  {
+    id: "08", title: "MelGeek / EVA Unit-01", projectCategory: "3c", category: "Product photography", type: "object", year: "2025", client: "MelGeek", material: "Keyboard / Photography", mediaType: "gallery",
+    cover: "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4877.jpg", media: "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4877.jpg",
+    gallery: ["./assets/projects/melgeek Made68初号机联名 2025/EVA联名4877.jpg", "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4894.jpg", "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4900.jpg", "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4916.jpg", "./assets/projects/melgeek Made68初号机联名 2025/_D5A0075.jpg", "./assets/projects/melgeek Made68初号机联名 2025/_D5A0101.jpg", "./assets/projects/melgeek Made68初号机联名 2025/_D5A9887.jpg"],
+    alt: "MelGeek Made68 EVA Unit-01 collaboration photography", description: "Product imagery for the MelGeek Made68 EVA Unit-01 collaboration."
   }
 ];
