@@ -1,3 +1,4 @@
+projects.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
 const modal = document.querySelector('#project-modal');
 const modalContent = document.querySelector('#modal-content');
 const home = document.querySelector('.intro');
@@ -49,9 +50,10 @@ function restartCarousel() {
 }
 
 function showProject(project) {
-  const asset = project.mediaType === 'video' ? `<video controls playsinline poster="${project.cover}"><source src="${project.media}"></video>` : `<img src="${project.media || project.cover}" alt="${project.alt}">`;
+  const asset = project.mediaType === 'video' ? `<video controls playsinline preload="metadata" poster="${project.cover}"><source src="${project.media}"></video>` : `<img src="${project.media || project.cover}" alt="${project.alt}">`;
   const gallery = project.gallery ? `<section class="gallery" aria-label="${project.title} image gallery">${project.gallery.map((image, i) => `<img src="${image}" loading="lazy" alt="${project.alt} — image ${i + 1}">`).join('')}</section>` : '';
-  modalContent.innerHTML = `<div class="modal-media">${asset}</div><section class="modal-detail"><span>[ ${project.id} ]</span><div><h2>${project.title}</h2><p>${project.description}</p><div class="modal-meta"><span>CLIENT — ${project.client}</span><span>YEAR — ${project.year}</span><span>${project.material}</span></div></div></section>${gallery}`;
+  const moreVideos = project.videos ? `<section class="project-videos" aria-label="${project.title} films">${project.videos.map(video => `<video controls playsinline preload="metadata" poster="${video.poster}" src="${video.src}"></video>`).join('')}</section>` : '';
+  modalContent.innerHTML = `<div class="modal-media">${asset}</div><section class="modal-detail"><span>[ ${project.id} ]</span><div><h2>${project.title}</h2><p>${project.description}</p><div class="modal-meta"><span>CLIENT — ${project.client}</span><span>YEAR — ${project.year}</span><span>${project.material}</span></div></div></section>${gallery}${moreVideos}`;
   modal.showModal();
   restartCarousel();
 }
@@ -109,7 +111,7 @@ function renderArchive() {
     archiveFilters.appendChild(button);
   });
   const items = [...archiveItems(archiveCategory)];
-  if (archiveMode === 'list') items.sort((a, b) => String(a[archiveSort] || '').localeCompare(String(b[archiveSort] || '')) * archiveDirection);
+  if (archiveMode === 'list') items.sort((a, b) => { if (archiveSort === 'year') { const ay = Number(a.year), by = Number(b.year); if (!ay || !by) return ay ? -1 : by ? 1 : 0; return (ay - by) * archiveDirection; } return String(a[archiveSort] || '').localeCompare(String(b[archiveSort] || '')) * archiveDirection; });
   archiveContent.className = archiveMode === 'grid' ? 'archive-grid' : 'archive-list';
   archiveContent.replaceChildren();
   document.querySelector('#archive-empty').hidden = items.length > 0;
