@@ -10,7 +10,7 @@
   <body>
     <header class="header">
       <a class="brand" href="#top" aria-label="J C R 首页">J·C·R</a>
-      <nav aria-label="主导航"><a href="#work">WORK</a><a href="#about">ABOUT</a></nav>
+      <nav aria-label="主导航"><a href="#work">WORK</a><a href="#video">VIDEO</a><a href="#about">ABOUT</a></nav>
       <a class="contact" href="mailto:studio@jcr.design">CONTACT (STUDIO@JCR.DESIGN)</a>
     </header>
     <main id="top">
@@ -20,13 +20,13 @@
         <p class="home-intro">J·C·R — SHENZHEN ADVERTISING &amp; VISUAL STUDIO<br />PRODUCT FILM / PRODUCT PHOTOGRAPHY / VISUAL CONTENT</p>
         <div class="home-project" id="home-project"></div>
         <div class="home-counter"><span id="home-index">01</span> / <span id="home-total">04</span></div>
-        <a class="home-work-link" href="#work">VIEW SELECTED WORK ↓</a>
+        <nav class="home-project-list" id="home-project-list" aria-label="Selected projects"></nav>
+        <button class="home-view" id="home-view" type="button">VIEW PROJECT ↗</button>
       </section>
-      <section class="projects" id="work" aria-label="精选项目"><div id="project-list"></div><nav class="project-index" id="project-index" aria-label="项目目录"></nav></section>
-      <section class="about" id="about"><p>J·C·R IS A SHENZHEN-BASED ADVERTISING &amp; VISUAL STUDIO. WE SPECIALISE IN PRODUCT FILM AND PRODUCT PHOTOGRAPHY, CREATING IMAGES THAT CONNECT BRANDS WITH THE THINGS THEY MAKE.</p><a href="mailto:studio@jcr.design">LET'S TALK →</a></section>
+      <section class="video-panel" id="video" hidden><p>J·C·R / VIDEO</p><h2>Moving<br />images.</h2><p id="video-empty">VIDEO WORK COMING SOON</p><div id="video-list"></div><a href="#work">← BACK TO WORK</a></section>
+      <section class="about" id="about" hidden><p>J·C·R IS A SHENZHEN-BASED ADVERTISING &amp; VISUAL STUDIO. WE SPECIALISE IN PRODUCT FILM AND PRODUCT PHOTOGRAPHY, CREATING IMAGES THAT CONNECT BRANDS WITH THE THINGS THEY MAKE.</p><a href="mailto:studio@jcr.design">LET'S TALK →</a></section>
     </main>
-    <footer><span>© <span id="year"></span> J·C·R</span><span>SHENZHEN / CHINA</span><a href="#top">BACK TO TOP ↑</a></footer>
-    <template id="project-template"><article class="project"><button class="project-button" type="button"><img class="project-image" loading="lazy" alt="" /><span class="project-fade"></span><span class="project-name"></span><span class="project-type"></span><span class="project-number"></span></button></article></template>
+    <footer hidden><span>© <span id="year"></span> J·C·R</span></footer>
     <dialog id="project-modal" class="project-modal"><button class="close" type="button" aria-label="关闭">CLOSE ×</button><div id="modal-content"></div></dialog>
     <script src="./content.js"></script>
     <script src="./app.js"></script>
