@@ -119,5 +119,17 @@ const projects = [
     cover: "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4877.jpg", media: "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4877.jpg",
     gallery: ["./assets/projects/melgeek Made68初号机联名 2025/EVA联名4877.jpg", "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4894.jpg", "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4900.jpg", "./assets/projects/melgeek Made68初号机联名 2025/EVA联名4916.jpg", "./assets/projects/melgeek Made68初号机联名 2025/_D5A0075.jpg", "./assets/projects/melgeek Made68初号机联名 2025/_D5A0101.jpg", "./assets/projects/melgeek Made68初号机联名 2025/_D5A9887.jpg"],
     alt: "MelGeek Made68 EVA Unit-01 collaboration photography", description: "Product imagery for the MelGeek Made68 EVA Unit-01 collaboration."
+  },
+  {
+    id: "09", title: "MelGeek / Studio Portraits I", projectCategory: "3c", category: "Product photography", type: "object", year: "2025", client: "MelGeek", material: "Campaign / Photography", mediaType: "gallery",
+    cover: "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6322.jpg", media: "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6322.jpg",
+    gallery: ["./assets/projects/melgeek外模拍摄女生2025/外模拍摄6322.jpg", "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6522.jpg", "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6575.jpg", "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6692.jpg", "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6774.jpg", "./assets/projects/melgeek外模拍摄女生2025/外模拍摄6860.jpg"],
+    alt: "MelGeek campaign photography series one", description: "A studio photography series created for MelGeek."
+  },
+  {
+    id: "10", title: "MelGeek / Studio Portraits II", projectCategory: "3c", category: "Product photography", type: "object", year: "2025", client: "MelGeek", material: "Campaign / Photography", mediaType: "gallery",
+    cover: "./assets/projects/melgeek外模拍摄男生2025/外模拍摄5487.jpg", media: "./assets/projects/melgeek外模拍摄男生2025/外模拍摄5487.jpg",
+    gallery: ["./assets/projects/melgeek外模拍摄男生2025/外模拍摄5487.jpg", "./assets/projects/melgeek外模拍摄男生2025/外模拍摄5692.jpg", "./assets/projects/melgeek外模拍摄男生2025/外模拍摄5885.jpg", "./assets/projects/melgeek外模拍摄男生2025/外模拍摄5917.jpg", "./assets/projects/melgeek外模拍摄男生2025/外模拍摄5983.jpg", "./assets/projects/melgeek外模拍摄男生2025/外模拍摄6252.jpg"],
+    alt: "MelGeek campaign photography series two", description: "A studio photography series created for MelGeek."
   }
 ];
