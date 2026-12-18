@@ -41,3 +41,21 @@ body { overflow:hidden; }
 .project-filters button.active,.project-filters button:hover,.project-filters button:focus-visible { opacity:1; text-decoration:underline; text-underline-offset:5px; }
 .home-project-browser .home-empty { position:static; margin:16px 0; }
 @media(max-width:650px) { .home-project-browser { left:16px; right:16px; max-height:60vh; }.home-project-browser .home-project-list { max-height:48vh; }.project-filters { gap:24px; } }
+@media (max-width:650px) {
+  .header { padding:16px 18px; align-items:center; }
+  .brand { font-size:17px; }
+  .header nav { gap:18px; font-size:11px; }
+  .home-hero-shade { background:linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.3) 30%,rgba(0,0,0,.65) 78%,rgba(0,0,0,.55)); }
+  .home-project-browser { left:18px; right:18px; top:51%; max-height:64svh; }
+  .project-filters { gap:10px; padding:0 0 12px; }
+  .project-filters button { min-width:58px; min-height:44px; padding:0 12px; border:1px solid rgba(255,255,255,.5); border-radius:2px; font-size:11px; opacity:1; }
+  .project-filters button.active { background:#fff; color:#171717; border-color:#fff; text-decoration:none; }
+  .home-project-browser .home-project-list { max-height:45svh; }
+  .home-project-list button { grid-template-columns:24px minmax(0,1fr) 38px; gap:10px; min-height:52px; padding:12px 2px; font-size:11px; line-height:1.35; opacity:.8; }
+  .home-project-list button strong { overflow-wrap:anywhere; }
+  .home-project-list button.active { opacity:1; }
+  .row-number,.row-year { color:rgba(255,255,255,.85); }
+  .home-project-browser .home-empty { padding:20px 2px; font-size:11px; line-height:1.5; }
+  .home-view { left:18px; bottom:max(20px,env(safe-area-inset-bottom)); min-height:44px; display:flex; align-items:center; font-size:10px; }
+  .home-counter { right:18px; bottom:max(32px,env(safe-area-inset-bottom)); }
+}
