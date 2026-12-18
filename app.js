@@ -156,13 +156,13 @@ videoProjects.forEach(project => {
 
 function archiveItems(category) {
   if (category === 'video') return projects.filter(project => project.mediaType === 'video');
-  if (category === 'all') return projects;
-  return projects.filter(project => (project.projectCategory || 'other') === category);
+  if (category === 'photo') return projects.filter(project => project.mediaType !== 'video');
+  return projects;
 }
 
 function renderArchive() {
   archiveFilters.replaceChildren();
-  [['all', 'ALL'], ['3c', '3C'], ['other', 'OTHER'], ['video', 'VIDEO']].forEach(([category, label]) => {
+  [['all', 'ALL'], ['photo', 'PHOTOGRAPHY'], ['video', 'VIDEO']].forEach(([category, label]) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = `${label} [${String(archiveItems(category).length).padStart(2, '0')}]`;
@@ -224,15 +224,19 @@ function navigate() {
   archive.hidden = route !== 'archive';
   if (route === 'archive') { renderArchive(); restartCarousel(); }
   else if (route !== 'about') {
-    const source = route === 'video' ? videoProjects : projects;
-    const filtered = selectedCategory === 'all' ? source : source.filter(project => (project.projectCategory || 'other') === selectedCategory);
+    const filtered = archiveItems(selectedCategory);
     document.querySelector('#home-empty').textContent = route === 'video' && !videoProjects.length ? 'VIDEO WORK COMING SOON' : 'NO PROJECTS IN THIS CATEGORY YET';
     renderProjectList(filtered);
   }
   else restartCarousel();
   window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', navigate);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#video') selectedCategory = 'video';
+  else if (location.hash === '#top' || !location.hash) selectedCategory = 'all';
+  document.querySelectorAll('#project-filters button').forEach(button => { const active = button.dataset.category === selectedCategory; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+  navigate();
+});
 document.querySelectorAll('#project-filters button').forEach(button => button.addEventListener('click', () => {
   selectedCategory = button.dataset.category;
   document.querySelectorAll('#project-filters button').forEach(item => {
@@ -242,6 +246,7 @@ document.querySelectorAll('#project-filters button').forEach(button => button.ad
   });
   navigate();
 }));
+if (location.hash === '#video') { selectedCategory = 'video'; document.querySelectorAll('#project-filters button').forEach(button => { const active = button.dataset.category === selectedCategory; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); }); }
 navigate();
 document.querySelector('.close').addEventListener('click', () => modal.close());
 modal.addEventListener('close', () => { stopVideoStreams(); modalContent.innerHTML = ''; restartCarousel(); });

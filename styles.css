@@ -114,3 +114,14 @@ body { overflow:hidden; }
 .home-hero-media.video-cover img { object-fit:contain; object-position:center; }
 .archive-card.video-card { background:#181818; }
 .archive-card.video-card img { object-fit:contain; }
+
+/* Full-width artwork retains its natural aspect ratio. */
+.modal-media { height:auto; min-height:0; }
+.modal-media img, .modal-media video { display:block; width:100%; height:auto; }
+.modal-media video { aspect-ratio:16 / 9; background:#111; }
+@media (min-width:651px) {
+  .header { font-size:11px; }
+  .home-project-list button, .project-filters button, .home-view, .view-all-link { font-size:11px; }
+  .home-intro { font-size:10px; }
+  .archive-toolbar button, .archive-list-head button, .archive-row, .archive-number, .archive-kind, .archive-title, .modal-meta, .close { font-size:11px; }
+}
