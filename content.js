@@ -2,11 +2,13 @@
   J·C·R 内容库
   每个项目可使用 image（单图）、video（影片）或 gallery（图集）。
   新增项目时，复制下方对象并替换文字与媒体路径即可。
+  projectCategory 填 "3c" 或 "other"，控制首页分类；未填写时归入 OTHER。
 */
 const projects = [
   {
     id: "01",
     title: "MelGeek / Valentine's Campaign",
+    projectCategory: "3c",
     category: "Product photography / 2026",
     type: "object",
     year: "2026",
@@ -27,6 +29,7 @@ const projects = [
   {
     id: "02",
     title: "Aulumu / Samsung Case",
+    projectCategory: "3c",
     category: "Product photography",
     type: "object",
     year: "—",
@@ -52,6 +55,7 @@ const projects = [
   {
     id: "03",
     title: "MelGeek O2 / Work",
+    projectCategory: "3c",
     category: "Product campaign / 2026",
     type: "object",
     year: "2026",
@@ -74,6 +78,7 @@ const projects = [
   {
     id: "04",
     title: "MelGeek / In Store",
+    projectCategory: "3c",
     category: "Commercial photography",
     type: "object",
     year: "—",
