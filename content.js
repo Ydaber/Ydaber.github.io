@@ -246,6 +246,7 @@ const projects = [
   {
     "id": "16",
     "title": "MelGeek / Made68 V2 TVC",
+    "vimeoId": "1256653750",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -261,6 +262,7 @@ const projects = [
   {
     "id": "17",
     "title": "MelGeek / Made68 V2",
+    "vimeoId": "1256653753",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -276,6 +278,7 @@ const projects = [
   {
     "id": "18",
     "title": "MelGeek / VIVA63 TVC",
+    "vimeoId": "1256653752",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -290,10 +293,12 @@ const projects = [
     "videos": [
       {
         "src": "./assets/video-web/05.mp4",
+        "vimeoId": "1256653751",
         "poster": "./assets/video-covers/05.jpg"
       },
       {
         "src": "./assets/video-web/06.mp4",
+        "vimeoId": "1256653868",
         "poster": "./assets/video-covers/06.jpg"
       }
     ]
@@ -301,6 +306,7 @@ const projects = [
   {
     "id": "19",
     "title": "MelGeek / VIVA63",
+    "vimeoId": "1256653869",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -316,6 +322,7 @@ const projects = [
   {
     "id": "20",
     "title": "MelGeek / Singularity",
+    "vimeoId": "1256653867",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -331,6 +338,7 @@ const projects = [
   {
     "id": "21",
     "title": "MelGeek / Singularity Craft",
+    "vimeoId": "1256653876",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -346,6 +354,7 @@ const projects = [
   {
     "id": "22",
     "title": "MelGeek / Singularity Features",
+    "vimeoId": "1256653953",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
@@ -361,6 +370,7 @@ const projects = [
   {
     "id": "23",
     "title": "MelGeek / Singularity Concept",
+    "vimeoId": "1256653962",
     "projectCategory": "3c",
     "category": "Product film",
     "type": "object",
