@@ -119,6 +119,8 @@ body { overflow:hidden; }
 .modal-media { height:auto; min-height:0; }
 .modal-media img, .modal-media video { display:block; width:100%; height:auto; }
 .modal-media video { aspect-ratio:16 / 9; background:#111; }
+.modal-media .vimeo-player { display:block; width:100%; height:auto; aspect-ratio:16 / 9; border:0; background:#111; }
+@media (max-width:650px) { .project-modal .close { top:48px; right:10px; padding:7px 9px; background:rgba(0,0,0,.7); } }
 @media (min-width:651px) {
   .header { font-size:11px; }
   .home-project-list button, .project-filters button, .home-view, .view-all-link { font-size:11px; }
