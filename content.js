@@ -6,6 +6,22 @@
 */
 const projects = [
   {
+    id: "24",
+    title: "MelGeek / Made90",
+    vimeoId: "1256694187",
+    sortDate: "2026-12-19",
+    projectCategory: "3c",
+    category: "Product film",
+    type: "object",
+    year: "2026",
+    client: "MelGeek",
+    material: "Keyboard / Film",
+    mediaType: "video",
+    cover: "./assets/video-covers/made90-selected.jpg",
+    alt: "MelGeek Made90 keyboard product film",
+    description: "A product film for the MelGeek Made90 keyboard by J·C·R."
+  },
+  {
     id: "01",
     title: "MelGeek / Valentine's Campaign",
     projectCategory: "3c",

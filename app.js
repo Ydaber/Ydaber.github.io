@@ -1,4 +1,6 @@
-projects.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+// Sort newest work first; projects without a precise date keep their original order within the year.
+const projectDate = project => project.sortDate || (/^\d{4}$/.test(project.year) ? project.year + '-01-01' : '');
+projects.sort((a, b) => projectDate(b).localeCompare(projectDate(a)));
 const modal = document.querySelector('#project-modal');
 const modalContent = document.querySelector('#modal-content');
 const home = document.querySelector('.intro');
