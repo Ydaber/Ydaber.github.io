@@ -40,8 +40,16 @@ function prepareHighQualityVideo(video, signal) {
     return;
   }
   const mime = 'video/mp4; codecs="avc1.640033, mp4a.40.2"';
-  if (!window.MediaSource || !MediaSource.isTypeSupported(mime) || !videoStreamCounts[number]) return;
-  const mediaSource = new MediaSource();
+  // iPhone Safari and iOS browsers may expose ManagedMediaSource instead of MediaSource.
+  const Source = [window.MediaSource, window.ManagedMediaSource].find(candidate =>
+    candidate && typeof candidate.isTypeSupported === 'function' && candidate.isTypeSupported(mime)
+  );
+  if (!Source || !videoStreamCounts[number]) return;
+  if (Source === window.ManagedMediaSource) {
+    video.disableRemotePlayback = true;
+    video.setAttribute('disableRemotePlayback', '');
+  }
+  const mediaSource = new Source();
   const objectUrl = URL.createObjectURL(mediaSource);
   videoObjectUrls.push(objectUrl);
   video.src = objectUrl;
