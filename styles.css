@@ -125,3 +125,5 @@ body { overflow:hidden; }
   .home-intro { font-size:10px; }
   .archive-toolbar button, .archive-list-head button, .archive-row, .archive-number, .archive-kind, .archive-title, .modal-meta, .close { font-size:11px; }
 }
+
+.video-quality { display:block; padding:8px 16px; background:#111; color:#ccc; font:10px var(--mono); letter-spacing:.02em; text-align:right; }

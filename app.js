@@ -33,6 +33,40 @@ function prepareHighQualityVideo(video, signal) {
   const match = source && source.match(/video-web\/(\d{2})\.mp4$/);
   if (!match) return;
   const number = match[1];
+  const badge = document.createElement('span');
+  badge.className = 'video-quality';
+  badge.setAttribute('aria-live', 'polite');
+  badge.textContent = 'LOADING VIDEO';
+  let waitingFor4K = false;
+  video.insertAdjacentElement('afterend', badge);
+  video.addEventListener('loadedmetadata', () => {
+    if (!waitingFor4K) badge.textContent = video.videoHeight >= 2000 ? '4K' : video.videoHeight ? video.videoHeight + 'P' : 'VIDEO';
+  });
+  const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const loadCompleteHighQuality = async () => {
+    waitingFor4K = true;
+    badge.textContent = 'LOADING 4K — PLEASE WAIT';
+    try {
+      const parts = [];
+      for (let i = 0; i < videoStreamCounts[number]; i++) {
+        const suffix = 'a' + String.fromCharCode(97 + i);
+        const response = await fetch('./assets/video-stream-hq/' + number + '/part-' + suffix, { signal });
+        if (!response.ok) throw new Error('Video segment unavailable');
+        parts.push(await response.arrayBuffer());
+      }
+      if (signal.aborted) return;
+      const wasPlaying = !video.paused;
+      const time = video.currentTime;
+      const url = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+      videoObjectUrls.push(url);
+      video.addEventListener('error', () => { if (!signal.aborted && video.src === url) { badge.textContent = '720P — COMPATIBILITY'; video.src = source; } }, { once: true });
+      video.addEventListener('loadedmetadata', () => { if (Number.isFinite(time)) video.currentTime = Math.min(time, video.duration || time); if (wasPlaying) video.play().catch(() => {}); }, { once: true });
+      waitingFor4K = false;
+      video.src = url;
+    } catch (error) {
+      if (!signal.aborted) { waitingFor4K = false; console.error('Unable to load 4K video:', error); badge.textContent = '720P — COMPATIBILITY'; }
+    }
+  };
   const resumePlayback = !video.paused;
   if (resumePlayback) video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
   if (location.protocol === 'file:') {
@@ -44,7 +78,12 @@ function prepareHighQualityVideo(video, signal) {
   const Source = [window.MediaSource, window.ManagedMediaSource].find(candidate =>
     candidate && typeof candidate.isTypeSupported === 'function' && candidate.isTypeSupported(mime)
   );
-  if (!Source || !videoStreamCounts[number]) return;
+  if (!Source || !videoStreamCounts[number]) {
+    if (isAppleMobile && videoStreamCounts[number]) loadCompleteHighQuality();
+    else badge.textContent = '720P — COMPATIBILITY';
+    return;
+  }
+  badge.textContent = 'LOADING 4K';
   if (Source === window.ManagedMediaSource) {
     video.disableRemotePlayback = true;
     video.setAttribute('disableRemotePlayback', '');
@@ -73,6 +112,8 @@ function prepareHighQualityVideo(video, signal) {
       if (signal.aborted) return;
       console.error('Unable to load 4K video:', error);
       video.src = source;
+      if (isAppleMobile) loadCompleteHighQuality();
+      else badge.textContent = '720P — COMPATIBILITY';
     }
   }, { once: true });
 }
