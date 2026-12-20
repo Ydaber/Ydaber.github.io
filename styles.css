@@ -129,3 +129,18 @@ body { overflow:hidden; }
 }
 
 .video-quality { display:block; padding:8px 16px; background:#111; color:#ccc; font:10px var(--mono); letter-spacing:.02em; text-align:right; }
+
+/* Keep the archive navigation legible as artwork scrolls beneath it. */
+.archive-open { --archive-header-height:64px; }
+.archive-open .header {
+  height:var(--archive-header-height); padding:0 24px;
+  grid-template-columns:1fr auto auto; align-items:center; gap:36px;
+  background:#050505; mix-blend-mode:normal;
+}
+.archive-open .header nav { justify-content:flex-end; }
+.archive-open .archive { padding-top:var(--archive-header-height); }
+.archive-open .archive-toolbar { top:var(--archive-header-height); }
+@media (max-width:650px) {
+  .archive-open { --archive-header-height:56px; }
+  .archive-open .header { grid-template-columns:1fr auto; gap:18px; padding:0 18px; }
+}

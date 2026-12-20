@@ -269,6 +269,7 @@ document.querySelectorAll('.archive-modes button').forEach(button => button.addE
 
 function navigate() {
   const route = location.hash === '#video' ? 'video' : location.hash === '#all-work' ? 'archive' : 'work';
+  document.body.classList.toggle('archive-open', route === 'archive');
   home.hidden = route === 'about' || route === 'archive';
   videoPanel.hidden = true;
   about.hidden = route !== 'about';
