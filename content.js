@@ -158,14 +158,14 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Photography",
     "mediaType": "gallery",
-    "cover": "./assets/web-images/01/01.jpg",
-    "media": "./assets/web-images/01/01.jpg",
+    "cover": "./assets/web-images/01/05.jpg",
+    "media": "./assets/web-images/01/05.jpg",
     "gallery": [
+      "./assets/web-images/01/05.jpg",
       "./assets/web-images/01/01.jpg",
       "./assets/web-images/01/02.jpg",
       "./assets/web-images/01/03.jpg",
-      "./assets/web-images/01/04.jpg",
-      "./assets/web-images/01/05.jpg"
+      "./assets/web-images/01/04.jpg"
     ],
     "alt": "MelGeek / Made68 Pink product photography",
     "description": "A product photography series by J·C·R."
@@ -202,11 +202,11 @@ const projects = [
     "client": "MelGeek",
     "material": "Product / Photography",
     "mediaType": "gallery",
-    "cover": "./assets/web-images/03/01.jpg",
-    "media": "./assets/web-images/03/01.jpg",
+    "cover": "./assets/web-images/03/02.jpg",
+    "media": "./assets/web-images/03/02.jpg",
     "gallery": [
-      "./assets/web-images/03/01.jpg",
       "./assets/web-images/03/02.jpg",
+      "./assets/web-images/03/01.jpg",
       "./assets/web-images/03/03.jpg",
       "./assets/web-images/03/04.jpg",
       "./assets/web-images/03/05.jpg",
