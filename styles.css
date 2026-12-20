@@ -139,7 +139,7 @@ body { overflow:hidden; }
 }
 .archive-open .header nav { justify-content:flex-end; }
 .archive-open .archive { padding-top:var(--archive-header-height); }
-.archive-open .archive-toolbar { top:var(--archive-header-height); }
+.archive-open .archive-toolbar { top:0; }
 @media (max-width:650px) {
   .archive-open { --archive-header-height:56px; }
   .archive-open .header { grid-template-columns:1fr auto; gap:18px; padding:0 18px; }
