@@ -154,13 +154,45 @@ function restartCarousel() {
   }, 5000);
 }
 
+function vimeoFrame(id, title, autoplay) {
+  return `<iframe class="vimeo-player" src="https://player.vimeo.com/video/${encodeURIComponent(id)}?playsinline=1${autoplay ? '&autoplay=1&muted=1' : ''}" title="${title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+}
+function filmMarkup(film, title, autoplay, index) {
+  const backup = film.backup || film.media || film.src;
+  if (!film.vimeoId) return `<video controls playsinline ${autoplay ? 'autoplay muted' : ''} preload="metadata" poster="${film.cover || film.poster}"><source src="${backup}"></video>`;
+  const switcher = backup ? `<div class="film-actions"><button type="button" data-backup="${index}">备用播放 / BACKUP ↗</button><p>Vimeo 无法播放时，可切换备用线路</p></div>` : '';
+  return `<div class="film-player"><div class="film-frame">${vimeoFrame(film.vimeoId,title,autoplay)}</div>${switcher}</div>`;
+}
 function showProject(project, displayNumber = projects.indexOf(project) + 1) {
-  const asset = project.mediaType === 'video' ? (project.vimeoId ? `<iframe class="vimeo-player" src="https://player.vimeo.com/video/${encodeURIComponent(project.vimeoId)}?playsinline=1&autoplay=1&muted=1" title="${project.alt}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : `<video controls playsinline autoplay muted preload="metadata" poster="${project.cover}"><source src="${project.media}"></video>`) : `<img src="${project.media || project.cover}" alt="${project.alt}">`;
+  const films = [project, ...(project.videos || [])];
+  const asset = project.mediaType === 'video' ? filmMarkup(project,project.alt,true,0) : `<img src="${project.media || project.cover}" alt="${project.alt}">`;
   const gallery = project.gallery ? `<section class="gallery" aria-label="${project.title} image gallery">${project.gallery.map((image, i) => `<img src="${image}" loading="lazy" alt="${project.alt} — image ${i + 1}">`).join('')}</section>` : '';
-  const moreVideos = project.videos ? `<section class="project-videos" aria-label="${project.title} films">${project.videos.map((video, index) => video.vimeoId ? `<iframe class="vimeo-player" src="https://player.vimeo.com/video/${encodeURIComponent(video.vimeoId)}?playsinline=1" title="${project.alt} — film ${index + 2}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : `<video controls playsinline preload="metadata" poster="${video.poster}" src="${video.src}"></video>`).join('')}</section>` : '';
+  const moreVideos = project.videos ? `<section class="project-videos" aria-label="${project.title} films">${project.videos.map((video, index) => filmMarkup(video,`${project.alt} — film ${index + 2}`,false,index + 1)).join('')}</section>` : '';
   modalContent.innerHTML = `<div class="modal-media">${asset}</div><section class="modal-detail"><span>[ ${String(displayNumber).padStart(2, '0')} ]</span><div><h2>${project.title}</h2><p>${project.description}</p><div class="modal-meta"><span>CLIENT — ${project.client}</span><span>YEAR — ${project.year}</span><span>${project.material}</span></div></div></section>${gallery}${moreVideos}`;
   stopVideoStreams();
   videoStreamController = new AbortController();
+  modalContent.querySelectorAll('[data-backup]').forEach(button => {
+    const index = Number(button.dataset.backup), film = films[index], frame = button.closest('.film-player').querySelector('.film-frame');
+    const message = button.nextElementSibling;
+    let backupController = null;
+    button.addEventListener('click', () => {
+      if (button.dataset.mode === 'backup') {
+        if (backupController) backupController.abort();
+        frame.innerHTML = vimeoFrame(film.vimeoId, index ? `${project.alt} — film ${index + 1}` : project.alt, true);
+        button.dataset.mode = 'vimeo'; button.textContent = '备用播放 / BACKUP ↗'; message.textContent = 'Vimeo 无法播放时，可切换备用线路';
+        return;
+      }
+      const player = document.createElement('video'); player.controls = true; player.playsInline = true; player.autoplay = true; player.muted = true; player.preload = 'metadata'; player.poster = film.cover || film.poster || '';
+      const source = document.createElement('source'); source.src = film.backup || film.media || film.src; player.append(source); frame.replaceChildren(player);
+      button.dataset.mode = 'backup'; button.textContent = '返回 VIMEO ↗'; message.textContent = '备用播放可能需要加载，请点击播放器打开声音';
+      backupController = new AbortController();
+      const currentBackupController = backupController;
+      videoStreamController.signal.addEventListener('abort', () => currentBackupController.abort(), { once: true });
+      player.addEventListener('error', () => { message.textContent = '备用视频暂时无法加载，请检查网络或重试'; });
+      if (/video-web\/\d{2}\.mp4$/.test(source.getAttribute('src'))) prepareHighQualityVideo(player, backupController.signal);
+      player.play().catch(() => {});
+    });
+  });
   modalContent.querySelectorAll('video').forEach((video, index) => {
     if (index === 0) prepareHighQualityVideo(video, videoStreamController.signal);
     else video.addEventListener('play', () => prepareHighQualityVideo(video, videoStreamController.signal), { once: true });

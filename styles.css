@@ -130,6 +130,13 @@ body { overflow:hidden; }
 
 .video-quality { display:block; padding:8px 16px; background:#111; color:#ccc; font:10px var(--mono); letter-spacing:.02em; text-align:right; }
 
+.film-player { background:#111; }
+.film-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 16px; background:#111; color:#ccc; font:11px var(--mono); }
+.film-actions button { flex:none; min-height:40px; padding:7px 0; color:#fff; background:none; border:0; border-bottom:1px solid #aaa; font:inherit; cursor:pointer; }
+.film-actions button:hover,.film-actions button:focus-visible { border-color:#fff; }
+.film-actions p { margin:0; line-height:1.45; text-align:right; }
+@media(max-width:650px){.film-actions{padding:10px 16px;font-size:11px}.film-actions p{max-width:58%}}
+
 /* Keep the archive navigation legible as artwork scrolls beneath it. */
 .archive-open { --archive-header-height:64px; }
 .archive-open .header {

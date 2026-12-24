@@ -18,6 +18,7 @@ const projects = [
     material: "Keyboard / Film",
     mediaType: "video",
     cover: "./assets/video-covers/made90-selected.jpg",
+    backup: "./assets/video-backup/made90.mp4",
     alt: "MelGeek Made90 keyboard product film",
     description: "A product film for the MelGeek Made90 keyboard by J·C·R."
   },
