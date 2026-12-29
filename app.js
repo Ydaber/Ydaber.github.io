@@ -48,11 +48,15 @@ function prepareHighQualityVideo(video, signal) {
   const loadCompleteHighQuality = async () => {
     waitingFor4K = true;
     badge.textContent = 'LOADING 4K — PLEASE WAIT';
+    const download = new AbortController();
+    const cancelDownload = () => download.abort();
+    signal.addEventListener('abort', cancelDownload, { once: true });
+    const timeout = setTimeout(cancelDownload, 30000);
     try {
       const parts = [];
       for (let i = 0; i < videoStreamCounts[number]; i++) {
         const suffix = 'a' + String.fromCharCode(97 + i);
-        const response = await fetch('./assets/video-stream-hq/' + number + '/part-' + suffix, { signal });
+        const response = await fetch('./assets/video-stream-hq/' + number + '/part-' + suffix, { signal: download.signal });
         if (!response.ok) throw new Error('Video segment unavailable');
         parts.push(await response.arrayBuffer());
       }
@@ -67,6 +71,9 @@ function prepareHighQualityVideo(video, signal) {
       video.src = url;
     } catch (error) {
       if (!signal.aborted) { waitingFor4K = false; console.error('Unable to load 4K video:', error); badge.textContent = '720P — COMPATIBILITY'; }
+    } finally {
+      clearTimeout(timeout);
+      signal.removeEventListener('abort', cancelDownload);
     }
   };
   const resumePlayback = !video.paused;
@@ -93,14 +100,30 @@ function prepareHighQualityVideo(video, signal) {
   const mediaSource = new Source();
   const objectUrl = URL.createObjectURL(mediaSource);
   videoObjectUrls.push(objectUrl);
+  const streamDownload = new AbortController();
+  signal.addEventListener('abort', () => streamDownload.abort(), { once: true });
+  let switchedBack = false;
+  const useCompatibleVideo = () => {
+    if (signal.aborted || switchedBack) return;
+    switchedBack = true;
+    streamDownload.abort();
+    clearTimeout(startupTimeout);
+    video.src = source;
+    badge.textContent = '720P — COMPATIBILITY';
+    video.play().catch(() => {});
+  };
+  const startupTimeout = setTimeout(useCompatibleVideo, 18000);
+  video.addEventListener('playing', () => clearTimeout(startupTimeout), { once: true });
+  video.addEventListener('error', useCompatibleVideo, { once: true });
   video.src = objectUrl;
   mediaSource.addEventListener('sourceopen', async () => {
     try {
+      if (signal.aborted || switchedBack) return;
       const buffer = mediaSource.addSourceBuffer(mime);
       for (let i = 0; i < videoStreamCounts[number]; i++) {
         if (signal.aborted) return;
         const suffix = 'a' + String.fromCharCode(97 + i);
-        const response = await fetch('./assets/video-stream-hq/' + number + '/part-' + suffix, { signal });
+        const response = await fetch('./assets/video-stream-hq/' + number + '/part-' + suffix, { signal: streamDownload.signal });
         if (!response.ok) throw new Error('Video segment unavailable');
         const bytes = await response.arrayBuffer();
         await new Promise((resolve, reject) => {
@@ -111,11 +134,9 @@ function prepareHighQualityVideo(video, signal) {
       }
       if (!signal.aborted && mediaSource.readyState === 'open') mediaSource.endOfStream();
     } catch (error) {
-      if (signal.aborted) return;
+      if (signal.aborted || switchedBack) return;
       console.error('Unable to load 4K video:', error);
-      video.src = source;
-      if (isAppleMobile) loadCompleteHighQuality();
-      else badge.textContent = '720P — COMPATIBILITY';
+      useCompatibleVideo();
     }
   }, { once: true });
 }
@@ -178,19 +199,40 @@ function showProject(project, displayNumber = projects.indexOf(project) + 1) {
     button.addEventListener('click', () => {
       if (button.dataset.mode === 'backup') {
         if (backupController) backupController.abort();
+        button.parentElement.querySelector('.quality-button')?.remove();
         frame.innerHTML = vimeoFrame(film.vimeoId, index ? `${project.alt} — film ${index + 1}` : project.alt, true);
         button.dataset.mode = 'vimeo'; button.textContent = '备用播放 / BACKUP ↗'; message.textContent = 'Vimeo 无法播放时，可切换备用线路';
         return;
       }
       const player = document.createElement('video'); player.controls = true; player.playsInline = true; player.autoplay = true; player.muted = true; player.preload = 'metadata'; player.poster = film.cover || film.poster || '';
       const source = document.createElement('source'); source.src = film.backup || film.media || film.src; player.append(source); frame.replaceChildren(player);
-      button.dataset.mode = 'backup'; button.textContent = '返回 VIMEO ↗'; message.textContent = '备用播放可能需要加载，请点击播放器打开声音';
+      button.dataset.mode = 'backup'; button.textContent = '返回 VIMEO ↗'; message.textContent = '点击播放器打开声音';
       backupController = new AbortController();
       const currentBackupController = backupController;
       videoStreamController.signal.addEventListener('abort', () => currentBackupController.abort(), { once: true });
       player.addEventListener('error', () => { message.textContent = '备用视频暂时无法加载，请检查网络或重试'; });
-      if (/video-web\/\d{2}\.mp4$/.test(source.getAttribute('src'))) prepareHighQualityVideo(player, backupController.signal);
-      player.play().catch(() => {});
+      source.addEventListener('error', () => { message.textContent = '备用视频暂时无法加载，请检查网络或重试'; });
+      if (/video-web\/\d{2}\.mp4$/.test(source.getAttribute('src'))) {
+        const qualityButton = document.createElement('button');
+        qualityButton.type = 'button'; qualityButton.className = 'quality-button'; qualityButton.textContent = '高清 4K';
+        qualityButton.addEventListener('click', () => {
+          qualityButton.disabled = true;
+          message.textContent = '正在加载 4K；网络较慢时将返回流畅播放';
+          prepareHighQualityVideo(player, currentBackupController.signal);
+          const badge = frame.querySelector('.video-quality');
+          if (badge) {
+            const observer = new MutationObserver(() => {
+              if (badge.textContent.includes('720P')) message.textContent = '高清暂时不可用，正在流畅播放';
+              else if (badge.textContent === '4K') message.textContent = '正在播放 4K';
+            });
+            observer.observe(badge, { childList: true, characterData: true, subtree: true });
+            currentBackupController.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+          }
+        }, { once: true });
+        button.parentElement.insertBefore(qualityButton, message);
+        message.textContent = '流畅播放；可切换高清 4K';
+      }
+      player.play().catch(() => { message.textContent = '请点击视频开始播放'; });
     });
   });
   modalContent.querySelectorAll('video').forEach((video, index) => {
